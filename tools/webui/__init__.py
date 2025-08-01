@@ -100,7 +100,7 @@ def build_app(inference_fct: Callable, theme: str = "light") -> gr.Blocks:
                         type="numpy",
                         interactive=False,
                     )
-                    generate_zh = gr.Button(value="🎧 生成", variant="primary")
+                    generate_zh = gr.Button(value="🎧 語音生成", variant="primary")
 
             refined_text_zh = gr.Textbox(
                 label="即時轉換文字",
