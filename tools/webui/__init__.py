@@ -75,15 +75,21 @@ FOOTER_EN = f"""
 """
 
 custom_css = """
-#lang_selector .gr-form { flex-direction: row; flex-wrap: wrap; gap: 1rem; }
-#lang_selector .gr-form > div { display: contents; }
+#lang_selector .gr-form { 
+    flex-direction: row; 
+    flex-wrap: wrap; 
+    gap: 1rem; 
+}
+#lang_selector .gr-form > div { 
+    display: contents; 
+}
 #lang_selector input[type="radio"] {
     display: none;
 }
 #lang_selector label {
     border: 1.5px solid #ccc;
-    border-radius: 999px;
-    padding: 0.4rem 1rem 0.4rem 2.2rem;
+    border-radius: 0; /* 長方形無圓角 */
+    padding: 0.4rem 1rem 0.4rem 2.6rem; /* 左側留空間給圓圈 */
     background-color: white;
     color: black;
     position: relative;
@@ -101,16 +107,18 @@ custom_css = """
     height: 14px;
     width: 14px;
     border-radius: 50%;
-    border: 2px solid gray;
-    background-color: white;
-}
-#lang_selector label:has(input[type="radio"]:checked) {
-    border-color: orange;
+    border: 2px solid white;  /* 內層白色圈 */
+    box-shadow: 0 0 0 1.5px #dcdcdc;  /* 外層灰白細線 */
+    background: white;
+    box-sizing: border-box;
 }
 #lang_selector label:has(input[type="radio"]:checked)::before {
     border-color: orange;
-    background: radial-gradient(orange 0%, orange 40%, white 42%);
+    background:
+        radial-gradient(circle, white 30%, transparent 51%),
+        conic-gradient(orange 0% 100%);
 }
+
 """
 
 def build_app(inference_fct: Callable, theme: str = "light") -> gr.Blocks:
