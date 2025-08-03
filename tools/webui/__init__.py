@@ -74,14 +74,54 @@ FOOTER_EN = f"""
 </div>
 """
 
+custom_css = """
+#lang_selector .gr-form { flex-direction: row; flex-wrap: wrap; gap: 1rem; }
+#lang_selector .gr-form > div { display: contents; }
+#lang_selector input[type="radio"] {
+    display: none;
+}
+#lang_selector label {
+    border: 1.5px solid #ccc;
+    border-radius: 999px;
+    padding: 0.4rem 1rem 0.4rem 2.2rem;
+    background-color: white;
+    color: black;
+    position: relative;
+    cursor: pointer;
+    font-weight: normal;
+    display: inline-block;
+    margin-right: 10px;
+}
+#lang_selector label::before {
+    content: "";
+    position: absolute;
+    left: 0.8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 14px;
+    width: 14px;
+    border-radius: 50%;
+    border: 2px solid gray;
+    background-color: white;
+}
+#lang_selector label:has(input[type="radio"]:checked) {
+    border-color: orange;
+}
+#lang_selector label:has(input[type="radio"]:checked)::before {
+    border-color: orange;
+    background: radial-gradient(orange 0%, orange 40%, white 42%);
+}
+"""
+
 def build_app(inference_fct: Callable, theme: str = "light") -> gr.Blocks:
-    with gr.Blocks(theme=gr.themes.Base()) as app:
+    with gr.Blocks(css=custom_css, theme=gr.themes.Base()) as app:
 
         lang_selector = gr.Radio(
-            label="語言 / Language",
+            label="介面語言",
             choices=["中文", "English"],
             value="中文",
             interactive=True,
+            elem_id="lang_selector"
         )
 
         # 中文區塊
@@ -94,7 +134,7 @@ def build_app(inference_fct: Callable, theme: str = "light") -> gr.Blocks:
                     placeholder=TEXTBOX_PLACEHOLDER_ZH,
                     lines=10,
                 )
-                with gr.Column(scale=0.5, min_width=200):  # pyright: ignore[reportArgumentType]
+                with gr.Column(scale=0.5, min_width=200):  # type: ignore
                     audio_zh = gr.Audio(
                         label="產生音訊",
                         type="numpy",
@@ -140,7 +180,7 @@ def build_app(inference_fct: Callable, theme: str = "light") -> gr.Blocks:
                     placeholder=TEXTBOX_PLACEHOLDER_EN,
                     lines=10,
                 )
-                with gr.Column(scale=0.5, min_width=200):  # pyright: ignore[reportArgumentType]
+                with gr.Column(scale=0.5, min_width=200):  # type: ignore
                     audio_en = gr.Audio(
                         label="Generated Audio",
                         type="numpy",
@@ -178,16 +218,27 @@ def build_app(inference_fct: Callable, theme: str = "light") -> gr.Blocks:
 
         footer = gr.HTML(FOOTER_ZH, elem_id="footer_html")
 
+        # 語言切換事件
         def switch_language(lang):
             if lang == "中文":
-                return gr.update(visible=True), gr.update(visible=False), gr.update(value=FOOTER_ZH)
+                return (
+                    gr.update(visible=True),
+                    gr.update(visible=False),
+                    gr.update(value=FOOTER_ZH),
+                    gr.update(label="介面語言"),
+                )
             else:
-                return gr.update(visible=False), gr.update(visible=True), gr.update(value=FOOTER_EN)
+                return (
+                    gr.update(visible=False),
+                    gr.update(visible=True),
+                    gr.update(value=FOOTER_EN),
+                    gr.update(label="Interface Language"),
+                )
 
         lang_selector.change(
             switch_language,
             inputs=lang_selector,
-            outputs=[zh_ui, en_ui, footer],
+            outputs=[zh_ui, en_ui, footer, lang_selector],
         )
 
         # 中文事件綁定
