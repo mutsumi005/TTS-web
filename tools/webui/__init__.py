@@ -89,7 +89,7 @@ custom_css = """
 #lang_selector label {
     border: 1.5px solid #ccc;
     border-radius: 0; /* 長方形無圓角 */
-    padding: 0.4rem 1rem 0.4rem 2.6rem; /* 左側留空間給圓圈 */
+    padding: 0.4rem 1rem 0.4rem 1.8rem; /* 左側留空間給圓圈 */
     background-color: white;
     color: black;
     position: relative;
@@ -104,8 +104,8 @@ custom_css = """
     left: 0.8rem;
     top: 50%;
     transform: translateY(-50%);
-    height: 14px;
-    width: 14px;
+    height: 1px;
+    width: 16px;
     border-radius: 50%;
     border: 2px solid white;  /* 內層白色圈 */
     box-shadow: 0 0 0 1.5px #dcdcdc;  /* 外層灰白細線 */
@@ -113,13 +113,15 @@ custom_css = """
     box-sizing: border-box;
 }
 #lang_selector label:has(input[type="radio"]:checked)::before {
-    border-color: orange;
+    border-color: #F97316;
     background:
-        radial-gradient(circle, white 30%, transparent 51%),
-        conic-gradient(orange 0% 100%);
+        radial-gradient(circle, white 25%, transparent 51%),
+        conic-gradient(#F97316 0% 100%);
+    box-shadow: none;  /* 選中時移除灰色外框 */
 }
-
 """
+
+
 
 def build_app(inference_fct: Callable, theme: str = "light") -> gr.Blocks:
     with gr.Blocks(css=custom_css, theme=gr.themes.Base()) as app:
