@@ -78,7 +78,8 @@ custom_css = """
 #lang_selector .gr-form { 
     flex-direction: row; 
     flex-wrap: wrap; 
-    gap: 1rem; 
+    gap: 0.5rem; 
+    font-family: 'Segoe UI';  /* 中文預設字體 */
 }
 #lang_selector .gr-form > div { 
     display: contents; 
@@ -87,16 +88,17 @@ custom_css = """
     display: none;
 }
 #lang_selector label {
-    border: 1.5px solid #ccc;
-    border-radius: 0; /* 長方形無圓角 */
-    padding: 0.4rem 1rem 0.4rem 1.8rem; /* 左側留空間給圓圈 */
+    border: 1.5px solid #eee;
+    border-radius: 6px;
+    padding: 0.4rem 1rem 0.4rem 1.8rem;
     background-color: white;
     color: black;
     position: relative;
     cursor: pointer;
-    font-weight: normal;
+    font-weight: 300;
     display: inline-block;
-    margin-right: 10px;
+    margin-right: 2px;
+    font-family: inherit;  /* 繼承父層字體，預設是Segoe UI */
 }
 #lang_selector label::before {
     content: "";
@@ -104,11 +106,10 @@ custom_css = """
     left: 0.8rem;
     top: 50%;
     transform: translateY(-50%);
-    height: 1px;
-    width: 16px;
+    height: 14px;
+    width: 14px;
     border-radius: 50%;
-    border: 2px solid white;  /* 內層白色圈 */
-    box-shadow: 0 0 0 1.5px #dcdcdc;  /* 外層灰白細線 */
+    border: 2px solid #eee;
     background: white;
     box-sizing: border-box;
 }
@@ -117,11 +118,13 @@ custom_css = """
     background:
         radial-gradient(circle, white 25%, transparent 51%),
         conic-gradient(#F97316 0% 100%);
-    box-shadow: none;  /* 選中時移除灰色外框 */
 }
-"""
 
-
+/* 第二個語言選項(英文)字體改為 Source Sans Pro，字重 400 */
+#lang_selector .gr-form > div:nth-child(2) label {
+    font-family: 'Source Sans Pro', sans-serif;
+    font-weight: 400;
+}"""
 
 def build_app(inference_fct: Callable, theme: str = "light") -> gr.Blocks:
     with gr.Blocks(css=custom_css, theme=gr.themes.Base()) as app:
