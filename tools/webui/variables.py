@@ -66,13 +66,52 @@ FOOTER_EN = """
 </div>
 """
 
+custom_css = """
+.radio-white-bg label {
+    background-color: white !important;
+    color: black !important;
+    border: 1.5px solid #ccc !important;
+    border-radius: 9999px !important;
+    padding: 0.4rem 1rem 0.4rem 2.2rem !important;
+    margin: 2px !important;
+    cursor: pointer !important;
+    position: relative !important;
+    font-weight: normal !important;
+}
+.radio-white-bg input[type="radio"] {
+    display: none !important;
+}
+.radio-white-bg label::before {
+    content: "";
+    position: absolute;
+    left: 0.8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 14px;
+    width: 14px;
+    border-radius: 50%;
+    border: 2px solid gray;
+    background-color: white;
+    transition: all 0.3s ease;
+}
+.radio-white-bg input[type="radio"]:checked + label {
+    border-color: orange !important;
+}
+.radio-white-bg input[type="radio"]:checked + label::before {
+    border-color: orange !important;
+    background: radial-gradient(orange 0%, orange 40%, white 42%);
+}
+"""
+
 def build_app():
-    with gr.Blocks() as demo:
+    with gr.Blocks(css=custom_css) as demo:
+
         lang_selector = gr.Radio(
             choices=["中文", "English"],
             value="中文",
-            label="語言 / Language",
+            label="介面語言",
             interactive=True,
+            elem_classes="radio-white-bg"
         )
 
         header_md = gr.Markdown(value=HEADER_MD_ZH)
@@ -82,21 +121,23 @@ def build_app():
         def switch_language(lang):
             if lang == "中文":
                 return (
+                    gr.update(label="介面語言"),
                     gr.update(value=HEADER_MD_ZH),
                     gr.update(placeholder=TEXTBOX_PLACEHOLDER_ZH, label="輸入文字"),
                     gr.update(value=FOOTER_ZH),
                 )
             else:
                 return (
+                    gr.update(label="Interface Language"),
                     gr.update(value=HEADER_MD_EN),
                     gr.update(placeholder=TEXTBOX_PLACEHOLDER_EN, label="Input Text"),
                     gr.update(value=FOOTER_EN),
                 )
 
         lang_selector.change(
-            switch_language,
+            fn=switch_language,
             inputs=lang_selector,
-            outputs=[header_md, text_input, footer_html],
+            outputs=[lang_selector, header_md, text_input, footer_html],
         )
 
     return demo
