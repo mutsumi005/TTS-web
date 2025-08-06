@@ -11,10 +11,10 @@ tts_img_b64 = img_to_base64_str("TTS.jpg")
 HEADER_MD_ZH = f"""
 <div style="display:flex; align-items:center; gap:15px;">
     <img src="data:image/jpeg;base64,{tts_img_b64}" style="height:40px;">
-    <h1 style="margin:0;">泰雅爾語語音生成</h1>
+    <h1 style="margin:0;">泰雅語語音生成</h1>
 </div>
 <div style="margin-top:10px; font-size:16px; line-height:1.4;">
-    <p>{i18n("泰雅爾語測試範例")}</p>
+    <p>{i18n("泰雅語測試範例")}</p>
     <p>{i18n("Miyan qaniy qu binkgan bbinkesan na Yesu:Yesu Kristo ga kinbahan na Tabite, Tabite ga kinbahan na Aburaham.")}</p>
     <p>{i18n("Aburaham ga yaba na Isak; Isak ga yaba na Yakob; Yakob ga yaba na Yuta ki mmtswe nya mlikuy.")}</p>
     <p>{i18n("Babaw nqu kyapun rasun squ qalang Babilon lga, plqyun ni Yehoyacin qu Seltiyel; Seltiyel ga yaba na Zerubabel;")}</p>
