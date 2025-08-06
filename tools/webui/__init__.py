@@ -26,7 +26,7 @@ FOOTER_ZH = f"""
     </div>
     <div style="display:flex; align-items:center; gap:15px; margin-bottom:10px;">
         <a href="https://alienatfju.github.io/lab/" target="_blank" rel="noopener noreferrer">
-            <img src="data:image/png;base64,{csie_logo_b64}" alt="CSIE Logo" style="height:60px;"/>
+            <img src="data:image/png;base64,{csie_logo_b64}" alt="CSIE Logo" style="max-height:80px; height:auto;"/>
         </a>
         <div style="font-size:18px; font-weight:bold;">
             <a href="https://alienatfju.github.io/lab/" target="_blank" rel="noopener noreferrer" style="color:#333; text-decoration:none;">
@@ -40,7 +40,7 @@ FOOTER_ZH = f"""
 
     <div style="margin-top:15px;">
         <a href="https://csie2.fju.edu.tw/" target="_blank" rel="noopener noreferrer">
-            <img src="data:image/png;base64,{fuda_logo_b64}" alt="輔大資工" style="height:80px;"/>
+            <img src="data:image/png;base64,{fuda_logo_b64}" alt="輔大資工" style="max-height:80px; height:auto;"/>
         </a>
     </div>
 </div>
@@ -54,7 +54,7 @@ FOOTER_EN = f"""
     </div>
     <div style="display:flex; align-items:center; gap:15px; margin-bottom:10px;">
         <a href="https://alienatfju.github.io/lab/" target="_blank" rel="noopener noreferrer">
-            <img src="data:image/png;base64,{csie_logo_b64}" alt="CSIE Logo" style="height:60px;"/>
+            <img src="data:image/png;base64,{csie_logo_b64}" alt="CSIE Logo" style="max-height:60px; height:auto;"/>
         </a>
         <div style="font-size:18px; font-weight:bold;">
             <a href="https://alienatfju.github.io/lab/" target="_blank" rel="noopener noreferrer" style="color:#333; text-decoration:none;">
@@ -68,7 +68,7 @@ FOOTER_EN = f"""
 
     <div style="margin-top:15px;">
         <a href="https://csie2.fju.edu.tw/" target="_blank" rel="noopener noreferrer">
-            <img src="data:image/png;base64,{fuda_logo_b64}" alt="Fu Jen CSIE" style="height:80px;"/>
+            <img src="data:image/png;base64,{fuda_logo_b64}" alt="Fu Jen CSIE" style="max-height:80px; height:auto;"/>
         </a>
     </div>
 </div>
