@@ -154,6 +154,7 @@ def build_app(inference_fct: Callable, theme: str = "light") -> gr.Blocks:
                         interactive=False,
                     )
                     generate_zh = gr.Button(value="🎧 語音生成", variant="primary")
+                    clear_zh = gr.Button(value="清除", variant="secondary")  # 新增清除按鈕
 
             refined_text_zh = gr.Textbox(
                 label="即時轉換文字",
@@ -200,6 +201,7 @@ def build_app(inference_fct: Callable, theme: str = "light") -> gr.Blocks:
                         interactive=False,
                     )
                     generate_en = gr.Button(value="🎧 Generate", variant="primary")
+                    clear_en = gr.Button(value="Clear", variant="secondary")  # 新增清除按鈕
 
             refined_text_en = gr.Textbox(
                 label="Realtime Transform Text",
@@ -276,6 +278,11 @@ def build_app(inference_fct: Callable, theme: str = "light") -> gr.Blocks:
             concurrency_limit=1,
         )
 
+        # 新增中文清除按鈕事件
+        def clear_zh_text():
+            return "", ""
+        clear_zh.click(fn=clear_zh_text, inputs=None, outputs=[text_zh, refined_text_zh])
+
         # 英文事件綁定
         text_en.input(fn=normalize_text, inputs=[text_en, normalize_en], outputs=[refined_text_en])
         generate_en.click(
@@ -297,5 +304,10 @@ def build_app(inference_fct: Callable, theme: str = "light") -> gr.Blocks:
             [audio_en, error_en],
             concurrency_limit=1,
         )
+
+        # 新增英文清除按鈕事件
+        def clear_en_text():
+            return "", ""
+        clear_en.click(fn=clear_en_text, inputs=None, outputs=[text_en, refined_text_en])
 
     return app
